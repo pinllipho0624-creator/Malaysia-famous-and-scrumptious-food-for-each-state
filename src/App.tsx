@@ -5,9 +5,11 @@ import LanguageSelect from './components/LanguageSelect';
 import MapExplorer from './components/MapExplorer';
 import StatePanel from './components/StatePanel';
 import FoodDetail from './components/FoodDetail';
+import AboutUs from './components/AboutUs';
+import PrivacyPolicy from './components/PrivacyPolicy';
 import { Language, State, Food } from './data/malaysiaData';
 
-type Screen = 'welcome' | 'language' | 'map' | 'state' | 'food';
+type Screen = 'welcome' | 'language' | 'map' | 'state' | 'food' | 'about' | 'privacy';
 
 // Page transition variants
 const pageVariants = {
@@ -28,6 +30,9 @@ export default function App() {
   const [selectedFood, setSelectedFood] = useState<Food | null>(null);
 
   const handleWelcomeEnter = () => setScreen('language');
+  const handleShowAbout = () => setScreen('about');
+  const handleShowPrivacy = () => setScreen('privacy');
+  const handleBackToWelcome = () => setScreen('welcome');
 
   const handleLanguageSelect = (lang: Language) => {
     setLanguage(lang);
@@ -67,7 +72,7 @@ export default function App() {
             transition={pageTransition}
             className="absolute inset-0"
           >
-            <WelcomeScreen onEnter={handleWelcomeEnter} language={language} />
+            <WelcomeScreen onEnter={handleWelcomeEnter} language={language} onAbout={handleShowAbout} onPrivacy={handleShowPrivacy} />
           </motion.div>
         )}
 
@@ -138,6 +143,33 @@ export default function App() {
               language={language}
               onBack={handleBackToState}
             />
+          </motion.div>
+        )}
+        {screen === 'about' && (
+          <motion.div
+            key="about"
+            variants={pageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            transition={pageTransition}
+            className="absolute inset-0"
+          >
+            <AboutUs onBack={handleBackToWelcome} />
+          </motion.div>
+        )}
+
+        {screen === 'privacy' && (
+          <motion.div
+            key="privacy"
+            variants={pageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            transition={pageTransition}
+            className="absolute inset-0"
+          >
+            <PrivacyPolicy onBack={handleBackToWelcome} />
           </motion.div>
         )}
       </AnimatePresence>
