@@ -4,6 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 interface Props {
   onEnter: () => void;
   language: string;
+  onAbout: () => void;
+  onPrivacy: () => void;
 }
 
 // Floating food emoji items for atmosphere
@@ -16,7 +18,7 @@ const culturalFacts = [
   { en: '1 Beautiful Country', bm: '1 Negara Cantik', zh: '1个美丽国家' },
 ];
 
-export default function WelcomeScreen({ onEnter }: Props) {
+export default function WelcomeScreen({ onEnter, onAbout, onPrivacy }: Props) {
   const [loaded, setLoaded] = useState(false);
   const [particles, setParticles] = useState<
     { x: number; y: number; size: number; delay: number; speed: number; color: string }[]
@@ -345,18 +347,35 @@ export default function WelcomeScreen({ onEnter }: Props) {
       {/* Bottom gradient */}
       <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
 
-      {/* Bottom tagline */}
+      {/* Bottom footer with links */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: loaded ? 1 : 0 }}
         transition={{ delay: 3.5, duration: 1 }}
-        className="absolute bottom-6 left-0 right-0 flex items-center justify-center gap-3"
+        className="absolute bottom-6 left-0 right-0 flex flex-col items-center gap-2"
       >
-        <div className="h-px w-16 bg-white/10" />
-        <span className="text-white/15 text-xs tracking-widest">
-          MALAYSIA TRULY ASIA
-        </span>
-        <div className="h-px w-16 bg-white/10" />
+        <div className="flex items-center justify-center gap-3">
+          <div className="h-px w-16 bg-white/10" />
+          <span className="text-white/15 text-xs tracking-widest">
+            MALAYSIA TRULY ASIA
+          </span>
+          <div className="h-px w-16 bg-white/10" />
+        </div>
+        <div className="flex items-center gap-4">
+          <button
+            onClick={onAbout}
+            className="text-white/30 hover:text-amber-400/70 text-xs tracking-widest transition-colors duration-200 uppercase"
+          >
+            About Us
+          </button>
+          <span className="text-white/15">·</span>
+          <button
+            onClick={onPrivacy}
+            className="text-white/30 hover:text-amber-400/70 text-xs tracking-widest transition-colors duration-200 uppercase"
+          >
+            Privacy Policy
+          </button>
+        </div>
       </motion.div>
     </div>
   );
